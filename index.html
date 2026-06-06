@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARIC — Ar-Risalah Islamic Co-operative</title>
+<title>ARIC — Ar-risalah Islamic Cooperative Society</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -1039,7 +1039,45 @@
     padding: 4px 12px;
     border-radius: 4px;
   }
+
+/* ===== RESPONSIVE FIXES ADDED ===== */
+@media (max-width: 1024px){
+  .hero,.why-grid,.about-grid,.service-full-item{grid-template-columns:1fr!important;}
+  .services-grid,.testimonials-grid,.board-grid{grid-template-columns:repeat(2,1fr)!important;}
+  .footer-grid,.milestones{grid-template-columns:repeat(2,1fr)!important;}
+  .section,.page-hero,.cta-strip,footer{padding-left:32px!important;padding-right:32px!important;}
+}
+
+@media (max-width: 768px){
+  nav{padding:0 16px!important;height:auto!important;min-height:72px;flex-wrap:wrap;}
+  .nav-links{width:100%;overflow-x:auto;gap:8px;padding:10px 0;}
+  .hero{padding:40px 20px!important;gap:30px!important;}
+  .hero h1,.page-hero h1{font-size:40px!important;}
+  .section-header h2,.cta-strip h2{font-size:34px!important;}
+  .hero-stats{flex-direction:column;gap:20px;}
+  .services-grid,.testimonials-grid,.board-grid,
+  .footer-grid,.milestones{grid-template-columns:1fr!important;}
+  .service-full-item{gap:24px!important;}
+  .hero-logo-wrap svg{width:100%!important;height:auto!important;max-width:320px!important;}
+  .hero-actions{flex-direction:column;align-items:stretch;}
+  .section,.page-hero,.cta-strip,footer{padding-left:20px!important;padding-right:20px!important;}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center;}
+}
+
+@media (max-width: 480px){
+  .hero h1,.page-hero h1{font-size:32px!important;}
+  .section-header h2{font-size:28px!important;}
+  .nav-brand .name{font-size:13px!important;}
+}
+
 </style>
+
+<style>
+.kyc-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;align-items:center;justify-content:center;padding:20px}
+.kyc-box{background:#fff;width:100%;max-width:700px;border-radius:12px;padding:24px;max-height:90vh;overflow:auto}
+.kyc-box input,.kyc-box textarea,.kyc-box select{width:100%;padding:12px;margin:6px 0 14px;border:1px solid #ddd;border-radius:6px}
+</style>
+
 </head>
 <body>
 
@@ -1060,7 +1098,7 @@
       <line x1="280" y1="372" x2="380" y2="372" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/>
     </svg>
     <div class="nav-brand">
-      <span class="name">Ar-Risalah Islamic Co-operative</span>
+      <span class="name">Ar-risalah Islamic Cooperative Society</span>
       <span class="tagline">Together in Prosperity</span>
     </div>
   </a>
@@ -1070,7 +1108,7 @@
     <li><a href="#" onclick="showPage('services')" id="nav-services">Services</a></li>
     <li><a href="#" onclick="showPage('board')" id="nav-board">Board Members</a></li>
     <li><a href="#" onclick="showPage('faq')" id="nav-faq">FAQ</a></li>
-    <li><a href="#" onclick="showPage('home')" class="nav-cta">Become a Member</a></li>
+    <li><a href="#" onclick="showPage('home')" class="nav-cta" onclick="openKYCForm()">Open Membership Account</a></li>
   </ul>
 </nav>
 
@@ -1081,10 +1119,9 @@
     <div class="hero-content">
       <div class="hero-badge"><span></span> Sharia-Compliant Financing</div>
       <h1>Grow Together,<br>Prosper <em>Together</em></h1>
-      <p class="hero-desc">Ar-Risalah Islamic Co-operative provides ethical, interest-free financial solutions rooted in Islamic principles — empowering our members to achieve their goals without compromising their faith.</p>
+      <p class="hero-desc">Ar-risalah Islamic Cooperative Society provides ethical, interest-free financial solutions rooted in Islamic principles — empowering our members to achieve their goals without compromising their faith.</p>
       <div class="hero-actions">
         <button class="btn-primary" onclick="showPage('services')">Explore Our Services</button>
-        <button class="btn-secondary" onclick="showPage('about')">Learn more →</button>
       </div>
       <div class="hero-stats">
         <div class="stat-item">
@@ -1116,7 +1153,7 @@
         <line x1="280" y1="372" x2="380" y2="372" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/>
         <text x="340" y="422" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F6E56" letter-spacing="2">(ARIC)</text>
         <text x="340" y="510" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#0F6E56" letter-spacing="1.5">AR-RISALAH ISLAMIC</text>
-        <text x="340" y="532" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#0F6E56" letter-spacing="1.5">COOPERATIVE</text>
+        <text x="340" y="532" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#0F6E56" letter-spacing="1.5">COOERATIVE SOCEITY</text>
         <line x1="190" y1="548" x2="490" y2="548" stroke="#d4537e" stroke-width="1.5"/>
         <rect x="188" y="556" width="304" height="34" rx="3" fill="#1D9E75"/>
         <text x="340" y="578" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#f5f0dc" letter-spacing="2">TOGETHER IN PROSPERITY</text>
@@ -1273,14 +1310,14 @@
   <section class="cta-strip">
     <h2>Ready to Join the Co-operative?</h2>
     <p>Membership is open to all Muslims committed to halal, ethical financial practices.</p>
-    <button class="btn-cream">Apply for Membership</button>
+    <button class="btn-cream" onclick="openKYCForm()">Open Membership Account</button>
   </section>
 
   <!-- Footer -->
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="name">Ar-Risalah Islamic Co-operative</div>
+        <div class="name">Ar-risalah Islamic Cooperative Society</div>
         <p>Providing Sharia-compliant financial solutions to our community since our founding. Member-owned, faith-driven, community-focused.</p>
         <div style="margin-top: 20px;"><span class="footer-tagline">Together in Prosperity</span></div>
       </div>
@@ -1315,7 +1352,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 Ar-Risalah Islamic Co-operative. All rights reserved.</span>
+      <span>© 2025 Ar-risalah Islamic Cooperative Society. All rights reserved.</span>
       <span>Sharia Supervisory Board Approved</span>
     </div>
   </footer>
@@ -1335,7 +1372,7 @@
     <div class="about-grid">
       <div class="about-text">
         <h2>Our Mission & Story</h2>
-        <p>Ar-Risalah Islamic Co-operative (ARIC) was founded by a group of committed Muslims who recognised a critical gap: the absence of genuinely Islamic financial institutions accessible to everyday community members.</p>
+        <p>Ar-risalah Islamic Cooperative Society (ARIC) was founded by a group of committed Muslims who recognised a critical gap: the absence of genuinely Islamic financial institutions accessible to everyday community members.</p>
         <p>The name "Ar-Risalah" — meaning "The Message" — reflects our core conviction that Islam offers a complete and just way of life, including in the domain of finance. We are not simply an alternative to conventional banking; we are a community institution built on brotherhood, trust, and the timeless principles of Islamic economics.</p>
         <p>Operating as a registered co-operative, ARIC is fully owned by its members. Every naira saved, every financing disbursed, and every decision made is in service of our members' welfare and our community's prosperity.</p>
         <p>We are guided by a qualified Sharia Supervisory Board that reviews all our products and operations, ensuring that we remain true to Islamic principles in both letter and spirit.</p>
@@ -1406,13 +1443,13 @@
   <section class="cta-strip">
     <h2>Become Part of Our Story</h2>
     <p>Join hundreds of members who chose the ethical path to financial prosperity.</p>
-    <button class="btn-cream">Apply for Membership Today</button>
+    <button class="btn-cream" onclick="openKYCForm()">Open Membership Account</button>
   </section>
 
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="name">Ar-Risalah Islamic Co-operative</div>
+        <div class="name">Ar-risalah Islamic Cooperative Society</div>
         <p>Providing Sharia-compliant financial solutions to our community. Member-owned, faith-driven, community-focused.</p>
         <div style="margin-top: 20px;"><span class="footer-tagline">Together in Prosperity</span></div>
       </div>
@@ -1429,7 +1466,7 @@
       </ul></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 Ar-Risalah Islamic Co-operative.</span>
+      <span>© 2025 Ar-risalah Islamic Cooperative Society.</span>
       <span>Sharia Supervisory Board Approved</span>
     </div>
   </footer>
@@ -1559,7 +1596,7 @@
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="name">Ar-Risalah Islamic Co-operative</div>
+        <div class="name">Ar-risalah Islamic Cooperative Society</div>
         <p>Providing Sharia-compliant financial solutions to our community. Member-owned, faith-driven, community-focused.</p>
         <div style="margin-top: 20px;"><span class="footer-tagline">Together in Prosperity</span></div>
       </div>
@@ -1576,7 +1613,7 @@
       </ul></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 Ar-Risalah Islamic Co-operative.</span>
+      <span>© 2025 Ar-risalah Islamic Cooperative Society.</span>
       <span>Sharia Supervisory Board Approved</span>
     </div>
   </footer>
@@ -1715,7 +1752,7 @@
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="name">Ar-Risalah Islamic Co-operative</div>
+        <div class="name">Ar-risalah Islamic Cooperative Society</div>
         <p>Providing Sharia-compliant financial solutions to our community. Member-owned, faith-driven, community-focused.</p>
         <div style="margin-top: 20px;"><span class="footer-tagline">Together in Prosperity</span></div>
       </div>
@@ -1732,7 +1769,7 @@
       </ul></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 Ar-Risalah Islamic Co-operative.</span>
+      <span>© 2025 Ar-risalah Islamic Cooperative Society.</span>
       <span>Sharia Supervisory Board Approved</span>
     </div>
   </footer>
@@ -1913,7 +1950,7 @@
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="name">Ar-Risalah Islamic Co-operative</div>
+        <div class="name">Ar-risalah Islamic Cooperative Society</div>
         <p>Providing Sharia-compliant financial solutions to our community. Member-owned, faith-driven, community-focused.</p>
         <div style="margin-top: 20px;"><span class="footer-tagline">Together in Prosperity</span></div>
       </div>
@@ -1930,7 +1967,7 @@
       </ul></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 Ar-Risalah Islamic Co-operative.</span>
+      <span>© 2025 Ar-risalah Islamic Cooperative Society.</span>
       <span>Sharia Supervisory Board Approved</span>
     </div>
   </footer>
@@ -1960,5 +1997,34 @@
     }
   }
 </script>
+
+<div id="kycModal" class="kyc-modal">
+  <div class="kyc-box">
+    <h2>Account Opening / KYC Form</h2>
+    <input id="kyc_name" placeholder="Full Name">
+    <input id="kyc_email" placeholder="Email Address">
+    <input id="kyc_phone" placeholder="Phone Number">
+    <input id="kyc_address" placeholder="Residential Address">
+    <textarea id="kyc_notes" placeholder="Additional Information"></textarea>
+    <button class="btn-primary" onclick="submitKYC()">Submit Application</button>
+    <button class="btn-secondary" onclick="document.getElementById('kycModal').style.display='none'">Close</button>
+  </div>
+</div>
+
+<script>
+function openKYCForm(){
+ document.getElementById('kycModal').style.display='flex';
+}
+function submitKYC(){
+ const body =
+ 'Full Name: '+document.getElementById('kyc_name').value+'%0D%0A'+
+ 'Email: '+document.getElementById('kyc_email').value+'%0D%0A'+
+ 'Phone: '+document.getElementById('kyc_phone').value+'%0D%0A'+
+ 'Address: '+document.getElementById('kyc_address').value+'%0D%0A'+
+ 'Notes: '+document.getElementById('kyc_notes').value;
+ window.location.href='mailto:membership@aric.ng?subject=New Membership Application&body='+body;
+}
+</script>
+
 </body>
 </html>
