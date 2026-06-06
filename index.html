@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARIC — Ar-Risalah Islamic Co-operative</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1D9E75;
+    --teal-dark: #0F6E56;
+    --teal-deeper: #085041;
+    --teal-light: #E1F5EE;
+    --cream: #f5f0dc;
+    --cream-dark: #ede8cc;
+    --rose: #d4537e;
+    --rose-light: #FBEAF0;
+    --white: #ffffff;
+    --text-dark: #1a1a1a;
+    --text-mid: #4a4a4a;
+    --text-light: #757575;
+    --border: #e0ddd0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.97);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav-brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .nav-brand .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--teal-dark);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-brand .tagline {
+    font-size: 10px;
+    color: var(--rose);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--text-mid);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--teal-dark);
+    background: var(--teal-light);
+  }
+
+  .nav-cta {
+    background: var(--teal) !important;
+    color: var(--white) !important;
+    padding: 8px 20px !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--teal-dark) !important;
+  }
+
+  /* PAGES */
+  .page { display: none; padding-top: 72px; }
+  .page.active { display: block; }
+
+  /* ======= HOME PAGE ======= */
+  .hero {
+    background: var(--cream);
+    min-height: calc(100vh - 72px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 80px 80px 80px;
+    gap: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 500px; height: 500px;
+    border: 80px solid var(--teal-light);
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 300px; height: 300px;
+    border: 50px solid var(--rose-light);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-light);
+    border: 1px solid rgba(29,158,117,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--teal-dark);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero-badge span { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; display: block; }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 62px;
+    font-weight: 700;
+    line-height: 1.08;
+    color: var(--teal-deeper);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+
+  .btn-primary {
+    background: var(--teal);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: background 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary:hover { background: var(--teal-dark); }
+
+  .btn-secondary {
+    color: var(--teal-dark);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover { color: var(--teal); }
+
+  .hero-logo-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-logo-wrap svg {
+    width: 400px;
+    height: 400px;
+    filter: drop-shadow(0 20px 60px rgba(29,158,117,0.15));
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item { }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* HOME SECTIONS */
+  .section {
+    padding: 100px 80px;
+  }
+
+  .section-alt { background: var(--cream); }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 16px;
+  }
+
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--teal-deeper);
+    line-height: 1.15;
+  }
+
+  .section-header p {
+    font-size: 16px;
+    color: var(--text-mid);
+    margin-top: 16px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  /* SERVICES GRID */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 32px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .service-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(29,158,117,0.12);
+  }
+
+  .service-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--teal-light);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .service-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--teal-dark);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal-deeper);
+    margin-bottom: 12px;
+  }
+
+  .service-card p {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.75;
+  }
+
+  /* WHY US */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 28px; }
+
+  .why-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .why-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--teal-light);
+    line-height: 1;
+    min-width: 40px;
+    text-shadow: 0 0 0 var(--teal);
+    color: var(--teal);
+    opacity: 0.3;
+  }
+
+  .why-text h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--teal-darker);
+    margin-bottom: 6px;
+    color: var(--teal-deeper);
+  }
+
+  .why-text p { font-size: 14px; color: var(--text-mid); line-height: 1.7; }
+
+  .why-visual {
+    background: var(--teal-deeper);
+    border-radius: 20px;
+    padding: 48px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-visual::before {
+    content: '﴾';
+    position: absolute;
+    top: -20px; right: 20px;
+    font-size: 200px;
+    color: rgba(255,255,255,0.04);
+    font-family: serif;
+  }
+
+  .why-visual .quran-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    color: var(--cream);
+  }
+
+  .why-visual .quran-ref {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .why-visual .divider {
+    width: 40px;
+    height: 2px;
+    background: var(--rose);
+    margin: 20px 0;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .testimonial-card .quote {
+    font-size: 40px;
+    line-height: 0.8;
+    color: var(--teal-light);
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 16px;
+    color: var(--teal);
+    opacity: 0.3;
+  }
+
+  .testimonial-card p {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .testimonial-card .member {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .member-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--teal-dark);
+  }
+
+  .member-info .name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .member-info .role {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  /* CONTACT STRIP */
+  .cta-strip {
+    background: var(--teal-deeper);
+    padding: 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-strip::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 400px; height: 400px;
+    border: 60px solid rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .cta-strip h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .cta-strip p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 36px;
+    position: relative;
+  }
+
+  .btn-cream {
+    background: var(--cream);
+    color: var(--teal-deeper);
+    padding: 14px 36px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+    position: relative;
+    transition: all 0.2s;
+  }
+
+  .btn-cream:hover { background: var(--white); }
+
+  /* ======= ABOUT PAGE ======= */
+  .page-hero {
+    background: var(--teal-deeper);
+    padding: 100px 80px 80px;
+    text-align: center;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border: 60px solid rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .page-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 58px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .page-hero p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--teal-deeper);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .about-text p {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.9;
+    margin-bottom: 16px;
+  }
+
+  .about-values {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 40px;
+  }
+
+  .about-values h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--teal-deeper);
+    margin-bottom: 28px;
+  }
+
+  .value-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    align-items: flex-start;
+  }
+
+  .value-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--rose);
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .value-item h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--teal-deeper);
+    margin-bottom: 4px;
+  }
+
+  .value-item p { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+
+  .milestones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin-top: 64px;
+    padding-top: 64px;
+    border-top: 1px solid var(--border);
+  }
+
+  .milestone {
+    text-align: center;
+  }
+
+  .milestone .year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+  }
+
+  .milestone .desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* ======= BOARD PAGE ======= */
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .board-card {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .board-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(29,158,117,0.12);
+    border-color: var(--teal);
+  }
+
+  .board-card-photo {
+    background: linear-gradient(135deg, var(--teal-light), var(--cream));
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .board-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--teal-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    border: 4px solid var(--white);
+    box-shadow: 0 8px 24px rgba(15,110,86,0.2);
+  }
+
+  .board-photo-placeholder {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 12px;
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 6px;
+    padding: 4px 10px;
+  }
+
+  .board-card-body {
+    padding: 28px;
+  }
+
+  .board-card-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal-deeper);
+    margin-bottom: 4px;
+  }
+
+  .board-role {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 16px;
+  }
+
+  .board-card-body p {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.75;
+  }
+
+  /* ======= SERVICES PAGE ======= */
+  .services-full {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .service-full-item {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 64px;
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .service-full-item:last-child { border-bottom: none; }
+
+  .service-full-icon {
+    background: var(--teal-light);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    position: sticky;
+    top: 100px;
+  }
+
+  .service-full-icon svg {
+    width: 56px;
+    height: 56px;
+    stroke: var(--teal-dark);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .service-full-icon h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--teal-deeper);
+    margin-top: 20px;
+    line-height: 1.2;
+  }
+
+  .service-full-content h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--teal-deeper);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .service-full-content p {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .service-highlights {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .service-highlights li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+
+  .service-highlights li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+  }
+
+  .sharia-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-light);
+    border: 1px solid rgba(29,158,117,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal-dark);
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+  }
+
+  /* ======= FAQ PAGE ======= */
+  .faq-layout {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .faq-category {
+    margin-bottom: 56px;
+  }
+
+  .faq-category h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--teal-deeper);
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--teal-light);
+  }
+
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .faq-question {
+    width: 100%;
+    background: var(--white);
+    border: none;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+  }
+
+  .faq-question:hover { background: var(--cream); }
+
+  .faq-question.open { background: var(--teal-light); }
+
+  .faq-question span {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.4;
+    padding-right: 20px;
+  }
+
+  .faq-question.open span { color: var(--teal-deeper); }
+
+  .faq-chevron {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    stroke: var(--text-light);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s;
+  }
+
+  .faq-question.open .faq-chevron {
+    transform: rotate(180deg);
+    stroke: var(--teal-dark);
+  }
+
+  .faq-answer {
+    display: none;
+    padding: 0 24px 22px;
+    background: var(--teal-light);
+  }
+
+  .faq-answer.open { display: block; }
+
+  .faq-answer p {
+    font-size: 14px;
+    color: var(--teal-deeper);
+    line-height: 1.8;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.7);
+    padding: 64px 80px 40px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .footer-col h4 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    margin-bottom: 10px;
+  }
+
+  .footer-col ul li a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  .footer-col ul li a:hover { color: var(--teal); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-tagline {
+    background: var(--teal-dark);
+    color: var(--cream);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')" href="#">
+    <svg viewBox="0 0 680 640" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="340,92 544,240 468,480 212,480 136,240" fill="#f5f0dc" stroke="#d4537e" stroke-width="6"/>
+      <polygon points="340,118 520,255 452,458 228,458 160,255" fill="none" stroke="#1D9E75" stroke-width="2"/>
+      <circle cx="340" cy="230" r="52" fill="#1D9E75"/>
+      <circle cx="362" cy="218" r="44" fill="#f5f0dc"/>
+      <polygon points="398,196 402,208 414,208 405,215 408,227 398,220 388,227 391,215 382,208 394,208" fill="#1D9E75"/>
+      <rect x="288" y="334" width="20" height="36" rx="3" fill="#1D9E75" opacity="0.5"/>
+      <rect x="316" y="316" width="20" height="54" rx="3" fill="#1D9E75" opacity="0.75"/>
+      <rect x="344" y="296" width="20" height="74" rx="3" fill="#1D9E75"/>
+      <line x1="354" y1="292" x2="354" y2="272" stroke="#1D9E75" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="354,262 348,276 360,276" fill="#1D9E75"/>
+      <line x1="280" y1="372" x2="380" y2="372" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div class="nav-brand">
+      <span class="name">Ar-Risalah Islamic Co-operative</span>
+      <span class="tagline">Together in Prosperity</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a href="#" onclick="showPage('about')" id="nav-about">About Us</a></li>
+    <li><a href="#" onclick="showPage('services')" id="nav-services">Services</a></li>
+    <li><a href="#" onclick="showPage('board')" id="nav-board">Board Members</a></li>
+    <li><a href="#" onclick="showPage('faq')" id="nav-faq">FAQ</a></li>
+    <li><a href="#" onclick="showPage('home')" class="nav-cta">Become a Member</a></li>
+  </ul>
+</nav>
+
+<!-- ========== HOME PAGE ========== -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge"><span></span> Sharia-Compliant Financing</div>
+      <h1>Grow Together,<br>Prosper <em>Together</em></h1>
+      <p class="hero-desc">Ar-Risalah Islamic Co-operative provides ethical, interest-free financial solutions rooted in Islamic principles — empowering our members to achieve their goals without compromising their faith.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('services')">Explore Our Services</button>
+        <button class="btn-secondary" onclick="showPage('about')">Learn more →</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Active Members</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">₦200M+</div>
+          <div class="stat-label">Financing Disbursed</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Sharia Compliant</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-logo-wrap">
+      <svg viewBox="0 0 680 640" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="340,92 544,240 468,480 212,480 136,240" fill="#f5f0dc" stroke="#d4537e" stroke-width="6"/>
+        <polygon points="340,118 520,255 452,458 228,458 160,255" fill="none" stroke="#1D9E75" stroke-width="2"/>
+        <circle cx="340" cy="230" r="52" fill="#1D9E75"/>
+        <circle cx="362" cy="218" r="44" fill="#f5f0dc"/>
+        <polygon points="398,196 402,208 414,208 405,215 408,227 398,220 388,227 391,215 382,208 394,208" fill="#1D9E75"/>
+        <rect x="288" y="334" width="20" height="36" rx="3" fill="#1D9E75" opacity="0.5"/>
+        <rect x="316" y="316" width="20" height="54" rx="3" fill="#1D9E75" opacity="0.75"/>
+        <rect x="344" y="296" width="20" height="74" rx="3" fill="#1D9E75"/>
+        <line x1="354" y1="292" x2="354" y2="272" stroke="#1D9E75" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="354,262 348,276 360,276" fill="#1D9E75"/>
+        <line x1="280" y1="372" x2="380" y2="372" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/>
+        <text x="340" y="422" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F6E56" letter-spacing="2">(ARIC)</text>
+        <text x="340" y="510" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#0F6E56" letter-spacing="1.5">AR-RISALAH ISLAMIC</text>
+        <text x="340" y="532" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#0F6E56" letter-spacing="1.5">COOPERATIVE</text>
+        <line x1="190" y1="548" x2="490" y2="548" stroke="#d4537e" stroke-width="1.5"/>
+        <rect x="188" y="556" width="304" height="34" rx="3" fill="#1D9E75"/>
+        <text x="340" y="578" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#f5f0dc" letter-spacing="2">TOGETHER IN PROSPERITY</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Services Preview -->
+  <section class="section">
+    <div class="section-header">
+      <span class="eyebrow">What We Offer</span>
+      <h2>Sharia-Based Financial Solutions</h2>
+      <p>Every service we provide is structured to comply with Islamic financial principles — no riba, no ambiguity, no compromise.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" onclick="showPage('services')">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Home Financing (Murabaha)</h3>
+        <p>Achieve the dream of homeownership through our interest-free cost-plus financing model, structured to be fully Sharia-compliant.</p>
+      </div>
+      <div class="service-card" onclick="showPage('services')">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        </div>
+        <h3>Business Financing (Musharakah)</h3>
+        <p>Grow your halal business with partnership-based financing where profits and risks are shared equitably between ARIC and the member.</p>
+      </div>
+      <div class="service-card" onclick="showPage('services')">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h3>Emergency Welfare Fund (Qard Hassan)</h3>
+        <p>Interest-free benevolent loans for members facing genuine financial hardship — repayable without any added charges or fees.</p>
+      </div>
+      <div class="service-card" onclick="showPage('services')">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Savings & Investment (Wadiah)</h3>
+        <p>Keep your savings safe and grow them ethically. Our savings programme offers profit-sharing returns that are transparent and halal.</p>
+      </div>
+      <div class="service-card" onclick="showPage('services')">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h3>Asset Purchase (Ijarah)</h3>
+        <p>Lease-to-own arrangements for vehicles, equipment, and other assets — structured to avoid interest and comply with Islamic jurisprudence.</p>
+      </div>
+      <div class="service-card" onclick="showPage('services')">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Member Welfare Programme</h3>
+        <p>Exclusive benefits, cooperative dividends, and community support programmes available to all registered ARIC members in good standing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why ARIC -->
+  <section class="section section-alt">
+    <div class="why-grid">
+      <div>
+        <span class="eyebrow">Why Choose ARIC</span>
+        <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 700; color: var(--teal-deeper); line-height: 1.15; margin-bottom: 40px;">Faith-Driven.<br>Member-Owned.<br>Community-Focused.</h2>
+        <ul class="why-list">
+          <li class="why-item">
+            <span class="why-num">01</span>
+            <div class="why-text">
+              <h4>Sharia Advisory Board</h4>
+              <p>All products are reviewed and approved by qualified Islamic scholars ensuring full compliance with Islamic financial law.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <span class="why-num">02</span>
+            <div class="why-text">
+              <h4>Democratic Governance</h4>
+              <p>As a co-operative, every member has an equal voice. Key decisions are made by and for the membership, not external shareholders.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <span class="why-num">03</span>
+            <div class="why-text">
+              <h4>Zero Interest (Riba-Free)</h4>
+              <p>We strictly prohibit all forms of riba. Our financing structures use only Sharia-approved contracts such as Murabaha, Musharakah, and Ijarah.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <span class="why-num">04</span>
+            <div class="why-text">
+              <h4>Transparent Operations</h4>
+              <p>Annual reports, clear fee schedules, and open member meetings ensure you always know how your money is being managed.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="why-visual">
+        <div class="quran-text">"Allah has permitted trade and has forbidden interest."</div>
+        <div class="divider"></div>
+        <div class="quran-ref">Surah Al-Baqarah — 2:275</div>
+        <div style="margin-top: 48px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1);">
+          <div style="font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">Our Commitment</div>
+          <p style="font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8;">ARIC was established on the principle that Muslims should not have to choose between financial progress and religious integrity. We exist to prove that the two can coexist beautifully.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="section-header">
+      <span class="eyebrow">Member Stories</span>
+      <h2>What Our Members Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="quote">"</div>
+        <p>ARIC helped me finance my first home without compromising my deen. The process was clear, the staff were patient, and I felt truly supported throughout.</p>
+        <div class="member">
+          <div class="member-avatar">AM</div>
+          <div class="member-info">
+            <div class="name">Abubakar Musa</div>
+            <div class="role">Home Financing Member</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote">"</div>
+        <p>I was skeptical at first, but the Musharakah financing allowed my small business to expand. The profit-sharing model feels fair and genuinely Islamic.</p>
+        <div class="member">
+          <div class="member-avatar">FK</div>
+          <div class="member-info">
+            <div class="name">Fatimah Kareem</div>
+            <div class="role">Business Financing Member</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote">"</div>
+        <p>When my family faced a medical emergency, ARIC's Qard Hassan came through without any interest charges. It felt like the brotherhood of Islam in action.</p>
+        <div class="member">
+          <div class="member-avatar">YA</div>
+          <div class="member-info">
+            <div class="name">Yusuf Adeyemi</div>
+            <div class="role">Welfare Fund Member</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Strip -->
+  <section class="cta-strip">
+    <h2>Ready to Join the Co-operative?</h2>
+    <p>Membership is open to all Muslims committed to halal, ethical financial practices.</p>
+    <button class="btn-cream">Apply for Membership</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="name">Ar-Risalah Islamic Co-operative</div>
+        <p>Providing Sharia-compliant financial solutions to our community since our founding. Member-owned, faith-driven, community-focused.</p>
+        <div style="margin-top: 20px;"><span class="footer-tagline">Together in Prosperity</span></div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('services')">Services</a></li>
+          <li><a onclick="showPage('board')">Board Members</a></li>
+          <li><a onclick="showPage('faq')">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a>Home Financing</a></li>
+          <li><a>Business Financing</a></li>
+          <li><a>Emergency Welfare</a></li>
+          <li><a>Savings Programme</a></li>
+          <li><a>Asset Purchase</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a>info@aric.ng</a></li>
+          <li><a>+234 800 000 0000</a></li>
+          <li><a>Lagos, Nigeria</a></li>
+          <li><a>Mon–Fri, 9am–5pm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Ar-Risalah Islamic Co-operative. All rights reserved.</span>
+      <span>Sharia Supervisory Board Approved</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ========== ABOUT PAGE ========== -->
+<div id="page-about" class="page">
+
+  <div class="page-hero">
+    <span class="eyebrow" style="color: var(--rose);">Our Story</span>
+    <h1>About Ar-Risalah</h1>
+    <p>Born from a shared vision of a community where financial growth and Islamic values are inseparable.</p>
+  </div>
+
+  <section class="section">
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>Our Mission & Story</h2>
+        <p>Ar-Risalah Islamic Co-operative (ARIC) was founded by a group of committed Muslims who recognised a critical gap: the absence of genuinely Islamic financial institutions accessible to everyday community members.</p>
+        <p>The name "Ar-Risalah" — meaning "The Message" — reflects our core conviction that Islam offers a complete and just way of life, including in the domain of finance. We are not simply an alternative to conventional banking; we are a community institution built on brotherhood, trust, and the timeless principles of Islamic economics.</p>
+        <p>Operating as a registered co-operative, ARIC is fully owned by its members. Every naira saved, every financing disbursed, and every decision made is in service of our members' welfare and our community's prosperity.</p>
+        <p>We are guided by a qualified Sharia Supervisory Board that reviews all our products and operations, ensuring that we remain true to Islamic principles in both letter and spirit.</p>
+
+        <div class="milestones">
+          <div class="milestone">
+            <div class="year">20XX</div>
+            <div class="desc">ARIC founded by [number] founding members</div>
+          </div>
+          <div class="milestone">
+            <div class="year">20XX</div>
+            <div class="desc">First financing disbursed to a member</div>
+          </div>
+          <div class="milestone">
+            <div class="year">20XX</div>
+            <div class="desc">Sharia Supervisory Board formally constituted</div>
+          </div>
+          <div class="milestone">
+            <div class="year">Today</div>
+            <div class="desc">500+ members, ₦200M+ in financing</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="about-values">
+          <h3>Our Core Values</h3>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div>
+              <h4>Amanah (Trust)</h4>
+              <p>We hold the trust of our members sacred. Every deposit, every financing, every decision is handled with the highest level of integrity and transparency.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div>
+              <h4>Adl (Justice)</h4>
+              <p>Islamic finance is fundamentally about fairness. We ensure that our contracts are equitable, our charges are clear, and no member is exploited.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div>
+              <h4>Ukhuwwah (Brotherhood)</h4>
+              <p>We are more than a financial institution — we are a community. Our welfare programmes and mutual support systems reflect the Islamic spirit of brotherhood.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div>
+              <h4>Tawun (Cooperation)</h4>
+              <p>Co-operation is the foundation of everything we do. Members grow together, share in profits, and support one another through the cooperative model.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div>
+              <h4>Shafafiyyah (Transparency)</h4>
+              <p>All our operations, fees, and financial reports are open to member scrutiny. We have nothing to hide and everything to share.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <h2>Become Part of Our Story</h2>
+    <p>Join hundreds of members who chose the ethical path to financial prosperity.</p>
+    <button class="btn-cream">Apply for Membership Today</button>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="name">Ar-Risalah Islamic Co-operative</div>
+        <p>Providing Sharia-compliant financial solutions to our community. Member-owned, faith-driven, community-focused.</p>
+        <div style="margin-top: 20px;"><span class="footer-tagline">Together in Prosperity</span></div>
+      </div>
+      <div class="footer-col"><h4>Navigate</h4><ul>
+        <li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('services')">Services</a></li><li><a onclick="showPage('board')">Board Members</a></li>
+        <li><a onclick="showPage('faq')">FAQ</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul>
+        <li><a>info@aric.ng</a></li><li><a>+234 800 000 0000</a></li><li><a>Lagos, Nigeria</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul>
+        <li><a>Privacy Policy</a></li><li><a>Terms of Use</a></li><li><a>Sharia Certificate</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Ar-Risalah Islamic Co-operative.</span>
+      <span>Sharia Supervisory Board Approved</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ========== SERVICES PAGE ========== -->
+<div id="page-services" class="page">
+
+  <div class="page-hero">
+    <span class="eyebrow" style="color: var(--rose);">Halal Finance</span>
+    <h1>Our Services</h1>
+    <p>Every product we offer is built on an approved Islamic financial contract — no compromises, no grey areas.</p>
+  </div>
+
+  <section class="section">
+    <div class="services-full">
+
+      <div class="service-full-item">
+        <div class="service-full-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <h3>Home Financing</h3>
+        </div>
+        <div class="service-full-content">
+          <div class="sharia-badge">✦ Murabaha Contract</div>
+          <h4>Own Your Home the Halal Way</h4>
+          <p>ARIC purchases the property on your behalf at its market price, then sells it to you at an agreed, transparent mark-up — payable over an agreed period. There is no interest; only a clearly disclosed profit margin that does not change.</p>
+          <p>This is the globally-accepted Murabaha (cost-plus) financing structure, reviewed and approved by our Sharia Supervisory Board.</p>
+          <ul class="service-highlights">
+            <li>Minimum membership period: 12 months</li>
+            <li>Financing up to ₦XX,000,000 (update with actual limit)</li>
+            <li>Repayment tenors of up to [X] years</li>
+            <li>Property assessment by approved valuers</li>
+            <li>No hidden charges — full cost disclosed at signing</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-full-item">
+        <div class="service-full-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+          <h3>Business Financing</h3>
+        </div>
+        <div class="service-full-content">
+          <div class="sharia-badge">✦ Musharakah / Mudarabah Contract</div>
+          <h4>Grow Your Business with a Partner, Not a Lender</h4>
+          <p>Under Musharakah (partnership financing), ARIC becomes a co-investor in your business venture. Both parties contribute capital; profits are shared according to an agreed ratio, and losses are shared in proportion to capital contribution.</p>
+          <p>For businesses where ARIC provides capital and the member provides expertise, we use Mudarabah — with profits split at an agreed ratio and capital risk borne by ARIC.</p>
+          <ul class="service-highlights">
+            <li>Available for halal businesses only</li>
+            <li>Business plan and feasibility review required</li>
+            <li>Profit-sharing ratios agreed upfront</li>
+            <li>Regular reporting and transparency from the member</li>
+            <li>Exit arrangements clearly defined in the contract</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-full-item">
+        <div class="service-full-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <h3>Emergency Welfare</h3>
+        </div>
+        <div class="service-full-content">
+          <div class="sharia-badge">✦ Qard Hassan (Benevolent Loan)</div>
+          <h4>Help When You Need It Most — Interest-Free</h4>
+          <p>Qard Hassan is a loan given purely out of goodwill. The borrower is obligated only to repay the principal — no profit, no interest, no additional charges of any kind. ARIC's Emergency Welfare Fund exists to support members who face genuine, unexpected financial hardship.</p>
+          <p>This reflects the highest expression of Islamic brotherhood: supporting one another in times of need without seeking any worldly gain in return.</p>
+          <ul class="service-highlights">
+            <li>For genuine emergencies: medical, bereavement, displacement</li>
+            <li>Assessed by the Welfare Committee on a case-by-case basis</li>
+            <li>Repayable over a flexible, manageable schedule</li>
+            <li>Zero charges — only the principal is to be returned</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-full-item">
+        <div class="service-full-icon">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          <h3>Savings Programme</h3>
+        </div>
+        <div class="service-full-content">
+          <div class="sharia-badge">✦ Wadiah / Mudarabah Structure</div>
+          <h4>Safe, Ethical Savings That Grow</h4>
+          <p>Members can open savings accounts under our Wadiah (safekeeping) arrangement — your principal is guaranteed and ARIC may, at its discretion, pass on a share of any profits generated from the deployment of pooled funds.</p>
+          <p>Investment savings are structured as Mudarabah accounts where members share in profits generated, clearly disclosed at the start of each financial year.</p>
+          <ul class="service-highlights">
+            <li>Minimum monthly savings: ₦[X,XXX] (to be specified)</li>
+            <li>Profit-sharing declared annually</li>
+            <li>No lock-in for basic savings</li>
+            <li>Investment accounts have agreed terms</li>
+            <li>Principal fully protected under Wadiah</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-full-item">
+        <div class="service-full-icon">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4a2 2 0 012 2v6a2 2 0 01-2 2h-4"/><circle cx="9.5" cy="21" r="2.5"/><circle cx="18.5" cy="21" r="2.5"/></svg>
+          <h3>Asset Purchase</h3>
+        </div>
+        <div class="service-full-content">
+          <div class="sharia-badge">✦ Ijarah (Lease-to-Own)</div>
+          <h4>Vehicles & Equipment — Ethically Acquired</h4>
+          <p>Through our Ijarah arrangement, ARIC purchases the asset (vehicle, equipment, machinery) and leases it to the member for an agreed period. At the end of the lease, ownership transfers to the member — either through a gift or a nominal final payment.</p>
+          <p>All maintenance risks during the lease period are clearly allocated in the contract. There is no interest — only a lease rental agreed upfront.</p>
+          <ul class="service-highlights">
+            <li>Vehicles, equipment, and other productive assets</li>
+            <li>Lease periods from [X] to [X] years</li>
+            <li>Ownership transfer at end of term</li>
+            <li>Early settlement options available</li>
+            <li>Asset must be halal in use and purpose</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <h2>Interested in a Service?</h2>
+    <p>Speak with our financing team to find the right Sharia-compliant solution for you.</p>
+    <button class="btn-cream">Contact Us Today</button>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="name">Ar-Risalah Islamic Co-operative</div>
+        <p>Providing Sharia-compliant financial solutions to our community. Member-owned, faith-driven, community-focused.</p>
+        <div style="margin-top: 20px;"><span class="footer-tagline">Together in Prosperity</span></div>
+      </div>
+      <div class="footer-col"><h4>Navigate</h4><ul>
+        <li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('services')">Services</a></li><li><a onclick="showPage('board')">Board Members</a></li>
+        <li><a onclick="showPage('faq')">FAQ</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul>
+        <li><a>info@aric.ng</a></li><li><a>+234 800 000 0000</a></li><li><a>Lagos, Nigeria</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul>
+        <li><a>Privacy Policy</a></li><li><a>Terms of Use</a></li><li><a>Sharia Certificate</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Ar-Risalah Islamic Co-operative.</span>
+      <span>Sharia Supervisory Board Approved</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ========== BOARD PAGE ========== -->
+<div id="page-board" class="page">
+
+  <div class="page-hero">
+    <span class="eyebrow" style="color: var(--rose);">Leadership</span>
+    <h1>Our Board Members</h1>
+    <p>Trusted leaders from our community, serving with integrity and dedication to our members' welfare.</p>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <span class="eyebrow">Executive Management</span>
+      <h2>The Board of Directors</h2>
+      <p>Elected by and accountable to our membership, our board brings together expertise in Islamic finance, community development, and cooperative governance.</p>
+    </div>
+
+    <div class="board-grid">
+
+      <div class="board-card">
+        <div class="board-card-photo">
+          <div class="board-avatar">AB</div>
+          <span class="board-photo-placeholder">Replace with photo</span>
+        </div>
+        <div class="board-card-body">
+          <h3>Alhaji [Full Name]</h3>
+          <div class="board-role">Board Chairman</div>
+          <p>A respected member of the community with over [X] years of experience in cooperative management and Islamic finance. Alhaji [Name] has been instrumental in establishing ARIC's governance framework and strategic direction.</p>
+        </div>
+      </div>
+
+      <div class="board-card">
+        <div class="board-card-photo">
+          <div class="board-avatar">MD</div>
+          <span class="board-photo-placeholder">Replace with photo</span>
+        </div>
+        <div class="board-card-body">
+          <h3>[Full Name]</h3>
+          <div class="board-role">Managing Director / CEO</div>
+          <p>Responsible for the day-to-day operations of ARIC, [Name] brings [X] years of experience in financial management and cooperative administration. Holds [qualification in Islamic finance or relevant field].</p>
+        </div>
+      </div>
+
+      <div class="board-card">
+        <div class="board-card-photo">
+          <div class="board-avatar">FO</div>
+          <span class="board-photo-placeholder">Replace with photo</span>
+        </div>
+        <div class="board-card-body">
+          <h3>[Full Name]</h3>
+          <div class="board-role">Director of Finance</div>
+          <p>Oversees all financial reporting, risk management, and compliance. [Name] is a qualified [accountant/finance professional] and ensures ARIC's financial health remains robust and transparent to all members.</p>
+        </div>
+      </div>
+
+      <div class="board-card">
+        <div class="board-card-photo">
+          <div class="board-avatar">KA</div>
+          <span class="board-photo-placeholder">Replace with photo</span>
+        </div>
+        <div class="board-card-body">
+          <h3>[Full Name]</h3>
+          <div class="board-role">Director of Member Services</div>
+          <p>Champions the needs and welfare of our membership. [Name] manages member relations, welfare disbursements, and ensures every member's experience with ARIC upholds our cooperative values.</p>
+        </div>
+      </div>
+
+      <div class="board-card">
+        <div class="board-card-photo">
+          <div class="board-avatar">TI</div>
+          <span class="board-photo-placeholder">Replace with photo</span>
+        </div>
+        <div class="board-card-body">
+          <h3>[Full Name]</h3>
+          <div class="board-role">Company Secretary</div>
+          <p>Responsible for all legal compliance, record-keeping, and governance documentation. [Name] ensures ARIC meets all regulatory requirements as a registered cooperative under Nigerian law.</p>
+        </div>
+      </div>
+
+      <div class="board-card">
+        <div class="board-card-photo" style="background: linear-gradient(135deg, #FBEAF0, var(--cream));">
+          <div class="board-avatar" style="background: var(--rose);">SS</div>
+          <span class="board-photo-placeholder">Replace with photo</span>
+        </div>
+        <div class="board-card-body">
+          <h3>Sheikh [Full Name]</h3>
+          <div class="board-role" style="color: var(--teal-dark);">Sharia Supervisory Board — Chairman</div>
+          <p>A qualified Islamic scholar specialising in contemporary Islamic jurisprudence and Islamic financial contracts. Sheikh [Name] leads the Sharia Supervisory Board and approves all ARIC products and contracts.</p>
+        </div>
+      </div>
+
+      <div class="board-card">
+        <div class="board-card-photo" style="background: linear-gradient(135deg, #FBEAF0, var(--cream));">
+          <div class="board-avatar" style="background: var(--rose);">SB</div>
+          <span class="board-photo-placeholder">Replace with photo</span>
+        </div>
+        <div class="board-card-body">
+          <h3>Sheikh [Full Name]</h3>
+          <div class="board-role" style="color: var(--teal-dark);">Sharia Supervisory Board — Member</div>
+          <p>A scholar of Islamic jurisprudence with expertise in fiqh al-muamalat (Islamic commercial law). Provides ongoing Sharia guidance and reviews compliance of all ARIC's financing transactions.</p>
+        </div>
+      </div>
+
+      <div class="board-card">
+        <div class="board-card-photo">
+          <div class="board-avatar">AE</div>
+          <span class="board-photo-placeholder">Replace with photo</span>
+        </div>
+        <div class="board-card-body">
+          <h3>[Full Name]</h3>
+          <div class="board-role">Internal Auditor</div>
+          <p>Conducts independent audits of ARIC's operations and financial accounts, reporting directly to the Board Chairman. Ensures all processes remain transparent and compliant with cooperative regulations.</p>
+        </div>
+      </div>
+
+      <div class="board-card">
+        <div class="board-card-photo">
+          <div class="board-avatar">RI</div>
+          <span class="board-photo-placeholder">Replace with photo</span>
+        </div>
+        <div class="board-card-body">
+          <h3>[Full Name]</h3>
+          <div class="board-role">Welfare Committee Chair</div>
+          <p>Leads the committee that reviews and approves welfare fund applications, coordinates community support programmes, and ensures the Qard Hassan fund is administered with fairness and compassion.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="name">Ar-Risalah Islamic Co-operative</div>
+        <p>Providing Sharia-compliant financial solutions to our community. Member-owned, faith-driven, community-focused.</p>
+        <div style="margin-top: 20px;"><span class="footer-tagline">Together in Prosperity</span></div>
+      </div>
+      <div class="footer-col"><h4>Navigate</h4><ul>
+        <li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('services')">Services</a></li><li><a onclick="showPage('board')">Board Members</a></li>
+        <li><a onclick="showPage('faq')">FAQ</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul>
+        <li><a>info@aric.ng</a></li><li><a>+234 800 000 0000</a></li><li><a>Lagos, Nigeria</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul>
+        <li><a>Privacy Policy</a></li><li><a>Terms of Use</a></li><li><a>Sharia Certificate</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Ar-Risalah Islamic Co-operative.</span>
+      <span>Sharia Supervisory Board Approved</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ========== FAQ PAGE ========== -->
+<div id="page-faq" class="page">
+
+  <div class="page-hero">
+    <span class="eyebrow" style="color: var(--rose);">Help Centre</span>
+    <h1>Frequently Asked Questions</h1>
+    <p>Answers to the most common questions about ARIC, our services, and Islamic finance.</p>
+  </div>
+
+  <section class="section">
+    <div class="faq-layout">
+
+      <div class="faq-category">
+        <h3>Membership</h3>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Who is eligible to join ARIC?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>ARIC membership is open to all Muslims who are committed to Sharia-compliant financial practices. Applicants must be [minimum age] years or older, resident in [area/region], and willing to abide by the cooperative's rules and regulations. [Update with actual eligibility criteria.]</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How do I become a member?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>To become a member, you will need to: (1) Complete a membership application form available at our office or online. (2) Provide required identification documents. (3) Pay the one-time registration fee of ₦[X,XXX]. (4) Begin your monthly savings contributions of at least ₦[X,XXX]. Your membership is confirmed once your application is reviewed and approved by the membership committee.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What is the membership fee and monthly contribution?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>The one-time registration fee is ₦[X,XXX]. Members are required to make a minimum monthly contribution of ₦[X,XXX] to their savings account. These amounts are reviewed annually by the board and adjusted as appropriate. [Update with actual figures.]</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Can I withdraw my savings at any time?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Regular savings can be withdrawn with [X days] notice. However, if you have an active financing arrangement with ARIC, withdrawals may be limited to ensure your obligations are secured. Investment savings accounts have agreed tenors and early withdrawal terms as specified in your contract.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-category">
+        <h3>Islamic Finance Principles</h3>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What is riba and why does ARIC avoid it?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Riba refers to any guaranteed, predetermined increase on a loan — commonly known as interest. The Quran explicitly prohibits riba (Surah Al-Baqarah 2:275-279), and Islamic scholars consider it one of the most serious prohibitions in Islamic commercial law. ARIC uses only Sharia-approved contract structures that generate returns through genuine economic activity — buying and selling (Murabaha), leasing (Ijarah), or profit-sharing (Musharakah/Mudarabah) — rather than lending money at interest.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What is Murabaha and how does it differ from a regular loan?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>In a Murabaha transaction, ARIC purchases an asset (e.g. a property or goods) and sells it to you at a disclosed mark-up — payable in instalments. The key differences from a conventional loan are: (1) ARIC actually owns the asset before selling it to you; (2) the profit margin is fixed and disclosed upfront — it cannot increase; (3) there is no interest accruing over time. You know exactly what you will pay from day one.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Is ARIC's Sharia compliance certified by qualified scholars?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. ARIC has a formal Sharia Supervisory Board comprising qualified Islamic scholars with expertise in fiqh al-muamalat (Islamic commercial jurisprudence). All products, contracts, and operational procedures are reviewed and approved by this board before implementation. An annual Sharia audit is also conducted to ensure ongoing compliance.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-category">
+        <h3>Financing</h3>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How long do I need to be a member before applying for financing?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Members must typically be in good standing for a minimum of [X months] before becoming eligible to apply for financing. This allows us to assess your savings pattern and confirms your commitment to the cooperative. The exact period may vary depending on the type and size of financing sought.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What determines how much financing I can access?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Financing eligibility is based on: your cumulative savings with ARIC, your repayment capacity (income and obligations), your membership standing, the type of financing requested, and the availability of acceptable collateral or guarantors. Our financing committee reviews each application on its own merits.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What happens if I miss a repayment?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>ARIC does not charge late payment interest, as this would constitute riba. However, persistent default is treated seriously and may affect your membership standing and eligibility for future financing. We encourage members facing difficulties to contact us early so we can work together on a restructuring solution that is fair to both the member and the cooperative.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Can I pay off my financing early?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. Early settlement is permitted and encouraged. In a Murabaha arrangement, if you settle early, ARIC may — at its discretion and as a goodwill gesture — offer a rebate (known as ibra) on the remaining profit portion. This is not guaranteed as a right but reflects our cooperative spirit. The settlement process is outlined in your financing contract.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-category">
+        <h3>General</h3>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Is ARIC regulated by any government body?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>ARIC is registered as a co-operative society under the [relevant State/Federal Co-operative Societies Law] and is supervised by the [relevant government ministry or department]. We comply with all applicable co-operative regulations and file annual returns as required. [Update with actual registration details.]</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How are my savings protected?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Member savings are protected through: (1) Prudent investment and financing policies governed by our board. (2) Regular internal and external audits. (3) Adherence to cooperative regulations. (4) Our reserve fund, which provides a buffer against unexpected losses. [Note: ARIC is a cooperative, not a deposit-taking bank. Please review our member handbook for full details of your protections and rights.]</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How can I contact ARIC?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>You can reach us at: Email: info@aric.ng | Phone: +234 800 000 0000 | Office: [Full Address, Lagos, Nigeria] | Office Hours: Monday to Friday, 9:00am – 5:00pm. We also hold regular member meetings — dates are announced through our notice board and member communications.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="name">Ar-Risalah Islamic Co-operative</div>
+        <p>Providing Sharia-compliant financial solutions to our community. Member-owned, faith-driven, community-focused.</p>
+        <div style="margin-top: 20px;"><span class="footer-tagline">Together in Prosperity</span></div>
+      </div>
+      <div class="footer-col"><h4>Navigate</h4><ul>
+        <li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('services')">Services</a></li><li><a onclick="showPage('board')">Board Members</a></li>
+        <li><a onclick="showPage('faq')">FAQ</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul>
+        <li><a>info@aric.ng</a></li><li><a>+234 800 000 0000</a></li><li><a>Lagos, Nigeria</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul>
+        <li><a>Privacy Policy</a></li><li><a>Terms of Use</a></li><li><a>Sharia Certificate</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Ar-Risalah Islamic Co-operative.</span>
+      <span>Sharia Supervisory Board Approved</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    const navEl = document.getElementById('nav-' + id);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    document.querySelectorAll('.faq-question.open').forEach(q => {
+      q.classList.remove('open');
+      q.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      btn.classList.add('open');
+      answer.classList.add('open');
+    }
+  }
+</script>
+</body>
+</html>
